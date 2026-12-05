@@ -4,7 +4,13 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "sit
 BASE = "https://vivoo.pro"
 SIGNUP = "https://app.vivoo.pro/signup/initiate"
 LOGIN = "https://app.vivoo.pro"
-DEMO = "https://app.vivoo.pro/book/zrNLzn"
+# Calendrier Vivoo du compte Vivoo, prestation « Demo / Échange avec un spécialiste ».
+# Les boutons s'ouvrent dans le site (widget embed.js, en fenêtre) ; le lien ne sert que sans JavaScript.
+DEMO_CALENDAR = "vivoo"
+DEMO_OPTION = "46450928"
+DEMO = f"https://app.vivoo.pro/book/{DEMO_CALENDAR}?option={DEMO_OPTION}"
+EMBED_SCRIPT = '<script src="https://app.vivoo.pro/embed.js" async></script>'
+
 EXT = 'target="_blank" rel="noopener"'
 
 PILLARS_NAV = [
@@ -22,7 +28,7 @@ from urllib.parse import quote
 def demo_url(path):
     """Lien « Parler à un spécialiste » qui transmet la page d'origine (paramètre page,
     même nom que pour le widget de réservation) pour étiqueter le contact dans Vivoo."""
-    return DEMO + "?page=" + quote(BASE + path, safe="")
+    return DEMO + ("&" if "?" in DEMO else "?") + "page=" + quote(BASE + path, safe="")
 
 
 def solutions_panel(active):
@@ -343,8 +349,12 @@ def page(path, title, desc, active, body, trail=None, extra_ld=None):
         ld.insert(0, breadcrumb_ld(trail))
         crumb = breadcrumb_html(trail)
     html = head(title, desc, path, ld) + header(active) + crumb + "<main>\n" + body + "</main>\n" + FOOTER
-    # Chaque « Parler à un spécialiste » transmet la page d'origine.
-    html = html.replace(f'href="{DEMO}"', f'href="{demo_url(path)}"')
+    # « Parler à un spécialiste » : réservation dans une fenêtre du site (widget Vivoo), qui
+    # transmet la page d'origine à Vivoo. Sans JavaScript, le lien ouvre la page de réservation.
+    popup = f'href="{demo_url(path)}" data-vivoo-popup="{DEMO_CALENDAR}" data-option="{DEMO_OPTION}"'
+    html = html.replace(f'href="{DEMO}" {EXT}', popup).replace(f'href="{DEMO}"', popup)
+    if "data-vivoo-popup" in html:
+        html = html.replace("</body>", EMBED_SCRIPT + "\n</body>", 1)
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
