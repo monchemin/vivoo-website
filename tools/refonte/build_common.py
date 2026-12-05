@@ -15,13 +15,40 @@ PILLARS_NAV = [
     ("fidelisation", "Fidéliser", "Fidélisation"),
     ("automatisation", "Automatiser", "Automatisation"),
 ]
-SECTORS_NAV = [
-    ("therapeutes", "Alma", "Thérapeutes"),
-    ("restaurants", "Zagor", "Restaurants"),
-    ("commerce", "", "Commerce"),
-    ("services", "", "Services"),
-    ("evenements", "", "Événements"),
-]
+from solutions_data import SOL, menu_metiers
+from urllib.parse import quote
+
+
+def demo_url(path):
+    """Lien « Parler à un spécialiste » qui transmet la page d'origine (paramètre page,
+    même nom que pour le widget de réservation) pour étiqueter le contact dans Vivoo."""
+    return DEMO + "?page=" + quote(BASE + path, safe="")
+
+
+def solutions_panel(active):
+    """Menu Solutions : panneau à trois colonnes (bureau), accordéon (mobile)."""
+    def link(url, name, sub, current):
+        cur_attr = ' aria-current="page"' if current else ""
+        sub_html = f'<span class="nav-sol-sub">{sub}</span>' if sub else ""
+        return f'<li><a class="nav-sol-link" href="{url}"{cur_attr}><span class="nav-sol-name">{name}</span>{sub_html}</a></li>'
+
+    metiers = "".join(link(f"/solutions/{s}/", n, sub, active == "solutions/" + s) for s, n, sub, _ in menu_metiers())
+    t = SOL["tous_les_metiers"]
+    metiers += link(t["url"], t["libelle"], "", active == "solutions")
+    objectifs = "".join(link(o["url"], o["libelle"], "", active == o["url"].strip("/")) for o in SOL["objectifs"])
+    partners = "".join(link(p["url"], p["libelle"], p["sous_libelle"], False) for p in SOL["partenaires"])
+    is_cur = " is-current" if active.startswith("solutions") else ""
+    return f"""      <div class="nav-sol{is_cur}">
+        <button class="nav-sol-trigger" type="button" aria-expanded="false" aria-controls="nav-sol-panel">Solutions<span class="nav-sol-caret" aria-hidden="true"></span></button>
+        <div class="nav-sol-panel" id="nav-sol-panel">
+          <div class="nav-sol-inner">
+            <div class="nav-sol-col nav-sol-col--metiers"><p class="nav-sol-h" id="nav-sol-h1">Par métier</p><ul aria-labelledby="nav-sol-h1">{metiers}</ul></div>
+            <div class="nav-sol-col"><p class="nav-sol-h" id="nav-sol-h2">Par objectif</p><ul aria-labelledby="nav-sol-h2">{objectifs}</ul></div>
+            <div class="nav-sol-col nav-sol-col--partners"><p class="nav-sol-h" id="nav-sol-h3">Pour les partenaires</p><ul aria-labelledby="nav-sol-h3">{partners}</ul></div>
+          </div>
+        </div>
+      </div>
+"""
 
 
 def head(title, desc, path, jsonld=None):
@@ -80,10 +107,6 @@ def header(active=""):
         f'          <li><a href="/solution/{s}/"{cur(active, "solution/" + s)}><span class="sy-mega-k">{v}</span><span>{n}</span></a></li>'
         for s, v, n in PILLARS_NAV
     )
-    sec = "\n".join(
-        f'          <li><a href="/solutions/{s}/"{cur(active, "solutions/" + s)}><span class="sy-mega-k">{o or "&nbsp;"}</span><span>{n}</span></a></li>'
-        for s, o, n in SECTORS_NAV
-    )
     return f"""<header class="site-header sy-header">
   <div class="container">
     <a class="logo" href="/" aria-label="Vivoo. Accueil">
@@ -102,14 +125,7 @@ def header(active=""):
           <li><a href="/integration-ia/"{cur(active, "integration-ia")}><span class="sy-mega-k">IA</span><span>Intégration IA</span></a></li>
         </ul>
       </div>
-      <div class="has-submenu">
-        <a href="/solutions/"{cur(active, "solutions")}>Solutions</a>
-        <ul class="submenu sy-mega">
-          <li><a href="/solutions/"><span class="sy-mega-k">Par activité</span><span>Vue d'ensemble</span></a></li>
-{sec}
-        </ul>
-      </div>
-      <a href="/scenarios/"{cur(active, "scenarios")}>Scénarios</a>
+{solutions_panel(active)}      <a href="/scenarios/"{cur(active, "scenarios")}>Scénarios</a>
       <a href="/tarifs/"{cur(active, "tarifs")}>Tarifs</a>
       <a href="/a-propos/"{cur(active, "apropos")}>À propos</a>
       <span class="nav-spacer" aria-hidden="true"></span>
@@ -144,7 +160,8 @@ FOOTER = f"""<footer class="site-footer">
       <div>
         <h3>Solutions</h3>
         <ul>
-{chr(10).join(f'          <li><a href="/solutions/{s}/">{n}{" · " + o if o else ""}</a></li>' for s, o, n in SECTORS_NAV)}
+{chr(10).join(f'          <li><a href="/solutions/{s}/">{n}</a></li>' for s, n, _, _ in menu_metiers())}
+          <li><a href="/solutions/generer-des-leads/">Générer des leads</a></li>
           <li><a href="/scenarios/">Scénarios</a></li>
           <li><a href="/tarifs/">Tarifs</a></li>
         </ul>
@@ -181,6 +198,66 @@ FOOTER = f"""<footer class="site-footer">
   </div>
 </footer>
 <script>
+(function () {{
+  // Menu Solutions : panneau (bureau) ou accordéon (mobile). Échap ferme, flèches entre colonnes.
+  var root = document.querySelector('.nav-sol');
+  if (!root) return;
+  document.documentElement.classList.add('sol-js');
+  var btn = root.querySelector('.nav-sol-trigger');
+  var cols = Array.prototype.map.call(root.querySelectorAll('.nav-sol-col'), function (c) {{
+    return Array.prototype.slice.call(c.querySelectorAll('a'));
+  }});
+  var desk = window.matchMedia('(min-width: 1081px) and (hover: hover)');
+  var timer;
+  function setOpen(open) {{
+    clearTimeout(timer);
+    root.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }}
+  function isOpen() {{ return root.classList.contains('is-open'); }}
+  function focusAt(c, i) {{
+    c = (c + cols.length) % cols.length;
+    var list = cols[c];
+    list[Math.max(0, Math.min(i, list.length - 1))].focus();
+  }}
+  var hoverAt = 0;
+  btn.addEventListener('click', function () {{
+    // Un clic juste après l'ouverture au survol ne referme pas le panneau.
+    setOpen(desk.matches && Date.now() - hoverAt < 600 ? true : !isOpen());
+  }});
+  btn.addEventListener('keydown', function (e) {{
+    if (e.key === 'ArrowDown') {{ e.preventDefault(); e.stopPropagation(); setOpen(true); focusAt(0, 0); }}
+  }});
+  root.addEventListener('keydown', function (e) {{
+    if (e.key === 'Escape' && isOpen()) {{ e.preventDefault(); setOpen(false); btn.focus(); return; }}
+    var c = -1, i = -1;
+    cols.forEach(function (list, ci) {{ var k = list.indexOf(document.activeElement); if (k >= 0) {{ c = ci; i = k; }} }});
+    if (c < 0) return;
+    var n = cols[c].length;
+    if (e.key === 'ArrowDown') focusAt(c, (i + 1) % n);
+    else if (e.key === 'ArrowUp') focusAt(c, (i - 1 + n) % n);
+    else if (e.key === 'ArrowRight') focusAt(c + 1, i);
+    else if (e.key === 'ArrowLeft') focusAt(c - 1, i);
+    else if (e.key === 'Home') focusAt(c, 0);
+    else if (e.key === 'End') focusAt(c, n - 1);
+    else return;
+    e.preventDefault();
+  }});
+  root.addEventListener('focusout', function (e) {{
+    if (desk.matches && !root.contains(e.relatedTarget)) setOpen(false);
+  }});
+  root.addEventListener('mouseenter', function () {{
+    if (desk.matches && !isOpen()) {{ hoverAt = Date.now(); setOpen(true); }}
+    clearTimeout(timer);
+  }});
+  root.addEventListener('mouseleave', function () {{
+    if (desk.matches) timer = setTimeout(function () {{ setOpen(false); }}, 180);
+  }});
+  document.addEventListener('click', function (e) {{
+    if (desk.matches && isOpen() && !root.contains(e.target)) setOpen(false);
+  }});
+}})();
+
 document.querySelectorAll('.has-submenu > a').forEach(function (a) {{
   a.addEventListener('click', function (e) {{
     if (window.innerWidth <= 1080) {{
@@ -266,6 +343,8 @@ def page(path, title, desc, active, body, trail=None, extra_ld=None):
         ld.insert(0, breadcrumb_ld(trail))
         crumb = breadcrumb_html(trail)
     html = head(title, desc, path, ld) + header(active) + crumb + "<main>\n" + body + "</main>\n" + FOOTER
+    # Chaque « Parler à un spécialiste » transmet la page d'origine.
+    html = html.replace(f'href="{DEMO}"', f'href="{demo_url(path)}"')
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:

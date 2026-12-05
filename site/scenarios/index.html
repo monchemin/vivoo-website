@@ -62,16 +62,15 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           <li><a href="/integration-ia/"><span class="sy-mega-k">IA</span><span>Intégration IA</span></a></li>
         </ul>
       </div>
-      <div class="has-submenu">
-        <a href="/solutions/">Solutions</a>
-        <ul class="submenu sy-mega">
-          <li><a href="/solutions/"><span class="sy-mega-k">Par activité</span><span>Vue d'ensemble</span></a></li>
-          <li><a href="/solutions/therapeutes/"><span class="sy-mega-k">Alma</span><span>Thérapeutes</span></a></li>
-          <li><a href="/solutions/restaurants/"><span class="sy-mega-k">Zagor</span><span>Restaurants</span></a></li>
-          <li><a href="/solutions/commerce/"><span class="sy-mega-k">&nbsp;</span><span>Commerce</span></a></li>
-          <li><a href="/solutions/services/"><span class="sy-mega-k">&nbsp;</span><span>Services</span></a></li>
-          <li><a href="/solutions/evenements/"><span class="sy-mega-k">&nbsp;</span><span>Événements</span></a></li>
-        </ul>
+      <div class="nav-sol">
+        <button class="nav-sol-trigger" type="button" aria-expanded="false" aria-controls="nav-sol-panel">Solutions<span class="nav-sol-caret" aria-hidden="true"></span></button>
+        <div class="nav-sol-panel" id="nav-sol-panel">
+          <div class="nav-sol-inner">
+            <div class="nav-sol-col nav-sol-col--metiers"><p class="nav-sol-h" id="nav-sol-h1">Par métier</p><ul aria-labelledby="nav-sol-h1"><li><a class="nav-sol-link" href="/solutions/restaurants/"><span class="nav-sol-name">Restaurants et cafés</span><span class="nav-sol-sub">restaurants, cafés, traiteurs, boulangeries, épiceries fines</span></a></li><li><a class="nav-sol-link" href="/solutions/therapeutes/"><span class="nav-sol-name">Thérapeutes</span><span class="nav-sol-sub">psychothérapeutes, massothérapeutes, ostéopathes, naturopathes</span></a></li><li><a class="nav-sol-link" href="/solutions/courtiers-immobiliers/"><span class="nav-sol-name">Courtiers immobiliers</span><span class="nav-sol-sub">courtiers et agents immobiliers, mandataires</span></a></li><li><a class="nav-sol-link" href="/solutions/courtiers-hypothecaires/"><span class="nav-sol-name">Courtiers hypothécaires</span><span class="nav-sol-sub">courtiers hypothécaires, courtiers en crédit immobilier</span></a></li><li><a class="nav-sol-link" href="/solutions/conseillers-financiers/"><span class="nav-sol-name">Conseillers financiers</span><span class="nav-sol-sub">conseillers en sécurité financière, en assurance, en gestion de patrimoine</span></a></li><li><a class="nav-sol-link" href="/solutions/commerce/"><span class="nav-sol-name">Commerces de détail</span><span class="nav-sol-sub">boutiques, opticiens, animaleries, magasins spécialisés</span></a></li><li><a class="nav-sol-link" href="/solutions/evenements/"><span class="nav-sol-name">Événements</span><span class="nav-sol-sub">organisateurs de salons, galas, conférences, festivals</span></a></li><li><a class="nav-sol-link" href="/solutions/"><span class="nav-sol-name">Tous les métiers</span></a></li></ul></div>
+            <div class="nav-sol-col"><p class="nav-sol-h" id="nav-sol-h2">Par objectif</p><ul aria-labelledby="nav-sol-h2"><li><a class="nav-sol-link" href="/solutions/generer-des-leads/"><span class="nav-sol-name">Générer des leads</span></a></li><li><a class="nav-sol-link" href="/scenarios/#inactif"><span class="nav-sol-name">Relancer sans insister</span></a></li><li><a class="nav-sol-link" href="/solution/automatisation/"><span class="nav-sol-name">Ne plus rater une date</span></a></li><li><a class="nav-sol-link" href="/solution/fidelisation/"><span class="nav-sol-name">Fidéliser vos clients</span></a></li><li><a class="nav-sol-link" href="/produit/agent-ia/"><span class="nav-sol-name">Répondre 24 h sur 24</span></a></li></ul></div>
+            <div class="nav-sol-col nav-sol-col--partners"><p class="nav-sol-h" id="nav-sol-h3">Pour les partenaires</p><ul aria-labelledby="nav-sol-h3"><li><a class="nav-sol-link" href="/partenaires/"><span class="nav-sol-name">Revendeurs, intégrateurs</span><span class="nav-sol-sub">Proposez Vivoo à vos clients et accompagnez leur mise en place.</span></a></li></ul></div>
+          </div>
+        </div>
       </div>
       <a href="/scenarios/" aria-current="page">Scénarios</a>
       <a href="/tarifs/">Tarifs</a>
@@ -162,7 +161,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     <p>Créez votre compte et activez les premiers modules, ou parlez à un spécialiste pour dessiner le parcours adapté à votre activité.</p>
     <div class="sy-actions">
       <a class="btn sy-btn-light" href="https://app.vivoo.pro/signup/initiate" target="_blank" rel="noopener">Créer mon compte</a>
-      <a class="btn sy-btn-ghost" href="https://app.vivoo.pro/book/zrNLzn" target="_blank" rel="noopener">Parler à un spécialiste</a>
+      <a class="btn sy-btn-ghost" href="https://app.vivoo.pro/book/zrNLzn?page=https%3A%2F%2Fvivoo.pro%2Fscenarios%2F" target="_blank" rel="noopener">Parler à un spécialiste</a>
     </div>
     <div class="sy-cta-sign">Attirez. Convertissez. Faites revenir.</div>
   </div>
@@ -196,11 +195,14 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       <div>
         <h3>Solutions</h3>
         <ul>
-          <li><a href="/solutions/therapeutes/">Thérapeutes · Alma</a></li>
-          <li><a href="/solutions/restaurants/">Restaurants · Zagor</a></li>
-          <li><a href="/solutions/commerce/">Commerce</a></li>
-          <li><a href="/solutions/services/">Services</a></li>
+          <li><a href="/solutions/restaurants/">Restaurants et cafés</a></li>
+          <li><a href="/solutions/therapeutes/">Thérapeutes</a></li>
+          <li><a href="/solutions/courtiers-immobiliers/">Courtiers immobiliers</a></li>
+          <li><a href="/solutions/courtiers-hypothecaires/">Courtiers hypothécaires</a></li>
+          <li><a href="/solutions/conseillers-financiers/">Conseillers financiers</a></li>
+          <li><a href="/solutions/commerce/">Commerces de détail</a></li>
           <li><a href="/solutions/evenements/">Événements</a></li>
+          <li><a href="/solutions/generer-des-leads/">Générer des leads</a></li>
           <li><a href="/scenarios/">Scénarios</a></li>
           <li><a href="/tarifs/">Tarifs</a></li>
         </ul>
@@ -237,6 +239,66 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   </div>
 </footer>
 <script>
+(function () {
+  // Menu Solutions : panneau (bureau) ou accordéon (mobile). Échap ferme, flèches entre colonnes.
+  var root = document.querySelector('.nav-sol');
+  if (!root) return;
+  document.documentElement.classList.add('sol-js');
+  var btn = root.querySelector('.nav-sol-trigger');
+  var cols = Array.prototype.map.call(root.querySelectorAll('.nav-sol-col'), function (c) {
+    return Array.prototype.slice.call(c.querySelectorAll('a'));
+  });
+  var desk = window.matchMedia('(min-width: 1081px) and (hover: hover)');
+  var timer;
+  function setOpen(open) {
+    clearTimeout(timer);
+    root.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function isOpen() { return root.classList.contains('is-open'); }
+  function focusAt(c, i) {
+    c = (c + cols.length) % cols.length;
+    var list = cols[c];
+    list[Math.max(0, Math.min(i, list.length - 1))].focus();
+  }
+  var hoverAt = 0;
+  btn.addEventListener('click', function () {
+    // Un clic juste après l'ouverture au survol ne referme pas le panneau.
+    setOpen(desk.matches && Date.now() - hoverAt < 600 ? true : !isOpen());
+  });
+  btn.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); setOpen(true); focusAt(0, 0); }
+  });
+  root.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isOpen()) { e.preventDefault(); setOpen(false); btn.focus(); return; }
+    var c = -1, i = -1;
+    cols.forEach(function (list, ci) { var k = list.indexOf(document.activeElement); if (k >= 0) { c = ci; i = k; } });
+    if (c < 0) return;
+    var n = cols[c].length;
+    if (e.key === 'ArrowDown') focusAt(c, (i + 1) % n);
+    else if (e.key === 'ArrowUp') focusAt(c, (i - 1 + n) % n);
+    else if (e.key === 'ArrowRight') focusAt(c + 1, i);
+    else if (e.key === 'ArrowLeft') focusAt(c - 1, i);
+    else if (e.key === 'Home') focusAt(c, 0);
+    else if (e.key === 'End') focusAt(c, n - 1);
+    else return;
+    e.preventDefault();
+  });
+  root.addEventListener('focusout', function (e) {
+    if (desk.matches && !root.contains(e.relatedTarget)) setOpen(false);
+  });
+  root.addEventListener('mouseenter', function () {
+    if (desk.matches && !isOpen()) { hoverAt = Date.now(); setOpen(true); }
+    clearTimeout(timer);
+  });
+  root.addEventListener('mouseleave', function () {
+    if (desk.matches) timer = setTimeout(function () { setOpen(false); }, 180);
+  });
+  document.addEventListener('click', function (e) {
+    if (desk.matches && isOpen() && !root.contains(e.target)) setOpen(false);
+  });
+})();
+
 document.querySelectorAll('.has-submenu > a').forEach(function (a) {
   a.addEventListener('click', function (e) {
     if (window.innerWidth <= 1080) {

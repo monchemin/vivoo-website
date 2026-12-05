@@ -1,0 +1,76 @@
+{
+ "_doc": "Page métier /solutions/conseillers-financiers/. statut : a-valider tant que les textes n'ont pas été relus.",
+ "statut": "a-valider",
+ "slug": "conseillers-financiers",
+ "ordre": 50,
+ "libelle": "Conseillers financiers",
+ "sous_libelle": "conseillers en sécurité financière, en assurance, en gestion de patrimoine",
+ "synonymes": ["conseiller en sécurité financière", "conseiller en assurance", "conseiller en gestion de patrimoine", "intermédiaire en assurances", "planificateur financier", "représentant en épargne collective"],
+ "moment": "Aucun client oublié entre deux révisions.",
+ "drapeaux": {"fiche_contact": false, "moments_declencheurs": false},
+ "meta": {
+  "title": "Conseillers financiers : aucun client oublié entre deux révisions. Vivoo",
+  "description": "Pour conseillers en sécurité financière, en assurance et en gestion de patrimoine, intermédiaires en assurances : Vivoo transforme vos séances d'information et vos références en rendez-vous, et garde le lien avant chaque renouvellement."
+ },
+ "accroche": {
+  "titre": "Aucun client oublié entre deux révisions.",
+  "texte": "Vivoo transforme vos séances d'information, vos événements et les références de vos clients en rendez-vous, puis garde le lien jusqu'au prochain renouvellement. Les informations sur les produits détenus ne quittent jamais Vivoo."
+ },
+ "leads": {
+  "titre": "Vos leads, simplement.",
+  "texte": "Vos leads viennent des séances d'information, des événements et des références de vos clients. Vivoo les réunit dans une seule audience, avec leur source.",
+  "sources": ["Séances d'information et webinaires", "Événements et conférences", "Références de vos clients", "Messages WhatsApp, Instagram, Messenger"],
+  "flux": {
+   "source": {"type": "inscription", "etiquette": "Séance d'information", "titre": "Inscription à la séance « Préparer sa retraite »", "detail": "Jeudi, 19 h · en ligne", "personne": "Marc Gagnon"},
+   "fiche": {"titre": "Fiche qualifiée", "champs": [["Situation", "En couple, 2 enfants"], ["Intérêt", "Retraite"], ["Échéance", "Cette année"], ["Source", "Séance du jeudi"]]},
+   "message": {"canal": "Courriel", "texte": "Bonjour Marc, merci d'avoir assisté à la séance de jeudi. Voulez-vous qu'on regarde votre situation ensemble, 30 minutes, sans engagement ?"}
+  },
+  "etapes": [
+   ["Capter", "L'inscription à votre séance ou à votre événement crée la fiche. Les références de vos clients passent par une page dédiée."],
+   ["Qualifier", "L'Agent IA confirme l'inscription, répond aux questions pratiques et note l'intérêt principal. Il ne donne jamais de conseil financier."],
+   ["Relancer", "Après la séance, une invitation à un premier rendez-vous part, puis une relance qui s'arrête dès la réponse."]
+  ]
+ },
+ "semaine": [
+  {"aujourdhui": "Une séance d'information réussie, puis une liste d'inscrits qui reste dans un tableur.", "avec_vivoo": "Chaque inscrit reçoit le lien de la séance, un rappel, puis une invitation à un premier rendez-vous."},
+  {"aujourdhui": "Un client que vous n'avez pas revu depuis sa dernière révision, et qui s'en souvient.", "avec_vivoo": "Un message part avant chaque renouvellement et propose un rendez-vous de révision."},
+  {"aujourdhui": "Des références promises par vos clients satisfaits, qui n'arrivent jamais.", "avec_vivoo": "Après un rendez-vous, une demande de référence part avec un lien simple à transmettre."}
+ ],
+ "parcours": {
+  "attirer": "Une page d'inscription pour chaque séance d'information ou événement.",
+  "converser": "Courriel, SMS et WhatsApp pour les rappels et les questions pratiques.",
+  "convertir": "Le premier rendez-vous se réserve dans votre calendrier, avec ses rappels.",
+  "vendre": "Chaque dossier reste rattaché à la fiche du client.",
+  "fideliser": "Un message avant chaque renouvellement et une révision proposée chaque année.",
+  "automatiser": "Les rappels et les relances partent seuls, au bon moment."
+ },
+ "fiche_contact": {"titre": "La fiche de votre métier", "texte": "Les informations qui comptent pour un conseiller, sur chaque fiche. Les champs sensibles ne quittent jamais Vivoo.", "champs": ["Situation familiale", "Intérêt principal", "Date de la dernière révision", "Date de renouvellement", "Produits détenus (champ sensible)", "Référé par"]},
+ "moments": {"titre": "Les moments qui déclenchent vos messages", "items": [["Avant le renouvellement", "Une invitation à revoir la couverture, quelques semaines avant l'échéance."], ["Révision annuelle", "Un rendez-vous proposé chaque année, à la date de la dernière révision."], ["Après une séance", "Une invitation au premier rendez-vous, le lendemain."]]},
+ "message_type": {
+  "titre": "Un même message, trois versions.",
+  "texte": "Avant un renouvellement, trois façons de proposer une révision. Vivoo répartit les versions dans votre audience et mesure les réponses de chacune.",
+  "canal": "Courriel",
+  "versions": [
+   "Bonjour Marc, votre renouvellement arrive le mois prochain. Voulez-vous qu'on prenne 20 minutes pour vérifier que tout correspond encore à votre situation ?",
+   "Marc, beaucoup de choses changent en un an. Avant votre renouvellement, je vous propose un court rendez-vous de révision. Quel moment vous convient ?",
+   "Bonjour Marc ! Petit rappel amical : votre renouvellement approche. Choisissez un créneau ici et on fait le point ensemble."
+  ]
+ },
+ "agent_ia": {
+  "repond": "Aux questions pratiques : lien de la séance, horaires, documents à prévoir, disponibilités.",
+  "qualifie": "Situation, intérêt principal et échéance, notés sur la fiche pour préparer votre rendez-vous.",
+  "passe_la_main": "Toute question de conseil vous revient. L'Agent IA ne recommande jamais un produit."
+ },
+ "il_vous_faut": {
+  "modules": ["capture", "evenements", "rendez-vous", "campagnes", "automatisation", "agent-ia"],
+  "canaux": ["Courriel", "SMS", "WhatsApp"]
+ },
+ "terrain": {"cas": null, "scenarios": ["agenda", "inactif"]},
+ "questions": [
+  ["Les informations sur les produits de mes clients sont-elles partagées ?", "Non. Les informations sur les produits détenus sont des champs sensibles : elles ne quittent jamais Vivoo et ne sont jamais montrées à l'Agent IA ni à un outil externe."],
+  ["L'Agent IA peut-il donner un conseil financier ?", "Non. Il répond aux questions pratiques et vous passe la main dès qu'une question relève du conseil. Vos obligations envers votre organisme de réglementation restent respectées."],
+  ["Comment le consentement est-il recueilli ?", "Chaque page d'inscription demande le consentement et Vivoo l'enregistre avec la date. Chaque message de campagne contient un moyen de se désabonner."],
+  ["Puis-je l'utiliser dans un cabinet à plusieurs conseillers ?", "Oui. Chaque conseiller voit son portefeuille, et les nouvelles demandes peuvent être attribuées à un membre de l'équipe."]
+ ],
+ "cta": {"titre": "Votre prochaine séance d'information peut remplir votre agenda.", "texte": "Créez votre compte ou parlez à un spécialiste pour préparer votre première page d'inscription."}
+}

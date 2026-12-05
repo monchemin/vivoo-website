@@ -26,6 +26,7 @@ RewriteRule ^ /%1 [R=301,L,NE]
 # Anciennes pages remplacées par la refonte.
 RewriteRule ^produit/?$ /solution/ [R=301,L]
 RewriteRule ^produit/scenarios/?$ /scenarios/ [R=301,L]
+RewriteRule ^solutions/services/?$ /solutions/ [R=301,L]
 
 # 2. Dossier demandé sans barre finale : on l'ajoute (/tarifs → /tarifs/).
 RewriteCond %{REQUEST_URI} !/$

@@ -1,0 +1,57 @@
+{
+ "_doc": "Menu Solutions, hub /solutions/ et page Générer des leads. Les métiers qui ont un fichier dans metiers/ s'ajoutent seuls au menu (clé ordre) et remplacent l'entrée de la liste ci-dessous qui a le même slug. statut : a-valider tant que Nyemo n'a pas relu les textes rédigés.",
+ "statut": "a-valider",
+ "metiers_existants": [
+  {"slug": "restaurants", "ordre": 10, "libelle": "Restaurants et cafés", "sous_libelle": "restaurants, cafés, traiteurs, boulangeries, épiceries fines", "moment": "Le client d'un soir revient, parce que vous l'avez invité au bon moment."},
+  {"slug": "therapeutes", "ordre": 20, "libelle": "Thérapeutes", "sous_libelle": "psychothérapeutes, massothérapeutes, ostéopathes, naturopathes", "moment": "Le client qui ne reprend pas rendez-vous reçoit une invitation au bon moment."},
+  {"slug": "commerce", "ordre": 60, "libelle": "Commerces de détail", "sous_libelle": "boutiques, opticiens, animaleries, magasins spécialisés", "moment": "Chaque visite en boutique devient une audience que vous pouvez faire revenir."},
+  {"slug": "evenements", "ordre": 70, "libelle": "Événements", "sous_libelle": "organisateurs de salons, galas, conférences, festivals", "moment": "Les participants de cette année sont les premiers inscrits de l'an prochain."}
+ ],
+ "tous_les_metiers": {"libelle": "Tous les métiers", "sous_libelle": "Votre métier n'est pas listé ? Le système s'adapte.", "url": "/solutions/"},
+ "objectifs": [
+  {"libelle": "Générer des leads", "texte": "Codes QR, pages, messages entrants : chaque occasion devient un prospect.", "url": "/solutions/generer-des-leads/", "url_phase2": "/solutions/generer-des-leads/"},
+  {"libelle": "Relancer sans insister", "texte": "Une séquence qui s'arrête dès que la personne répond.", "url": "/scenarios/#inactif", "url_phase2": "/solutions/relancer/"},
+  {"libelle": "Ne plus rater une date", "texte": "Anniversaires, renouvellements, fins de terme : le message part à temps.", "url": "/solution/automatisation/", "url_phase2": "/solutions/dates-cles/"},
+  {"libelle": "Fidéliser vos clients", "texte": "Un programme de fidélisation qui donne une raison de revenir.", "url": "/solution/fidelisation/", "url_phase2": "/solutions/fideliser/"},
+  {"libelle": "Répondre 24 h sur 24", "texte": "L'Agent IA répond, qualifie et vous passe la main.", "url": "/produit/agent-ia/", "url_phase2": "/solutions/agent-ia/"}
+ ],
+ "partenaires": [
+  {"libelle": "Revendeurs, intégrateurs", "sous_libelle": "Proposez Vivoo à vos clients et accompagnez leur mise en place.", "url": "/partenaires/"}
+ ],
+ "hub": {
+  "title": "Solutions par métier. Vivoo",
+  "desc": "Restaurants, thérapeutes, courtiers immobiliers et hypothécaires, conseillers financiers, commerces, événements : voyez comment Vivoo génère vos leads, les relance et fait revenir vos clients.",
+  "surtitre": "Solutions",
+  "titre": "Votre métier. Vos clients. Vos mots.",
+  "texte": "Chaque métier trouve ses clients à sa façon. Vivoo part de la vôtre pour générer vos leads, les relancer et les faire revenir, sur WhatsApp, Instagram, Messenger, courriel et SMS.",
+  "titre_metiers": "Choisissez votre métier.",
+  "titre_objectifs": "Ou partez de ce que vous voulez obtenir.",
+  "autre_titre": "Votre métier n'est pas dans la liste ?",
+  "autre_texte": "Les six pôles de Vivoo se combinent selon la façon dont vos clients vous trouvent, achètent et reviennent. Parlons de votre parcours."
+ },
+ "leads": {
+  "title": "Générer des leads simplement. Vivoo",
+  "desc": "Codes QR, pages, formulaires, messages entrants, prospection : Vivoo capte vos leads, l'Agent IA les qualifie, les messages versionnés les engagent et les relances s'arrêtent à la réponse.",
+  "surtitre": "Générer des leads",
+  "titre": "Chaque commerce génère des leads. Avec Vivoo, c'est simple.",
+  "texte": "Un client qui scanne un code QR, une question sur Instagram, une inscription à un événement : ce sont déjà des leads. Vivoo les capte au même endroit, les qualifie, leur écrit et les relance jusqu'à la réponse.",
+  "etapes_titre": "Quatre gestes, un seul système.",
+  "etapes": [
+   {"cle": "capter", "titre": "Capter et trouver", "texte": "Codes QR à table, en vitrine ou sur un reçu, pages et formulaires, messages entrants sur WhatsApp, Instagram et Messenger : chaque lead arrive dans votre audience, avec sa source.", "plus": "Vous vendez aux entreprises ? Le moteur de prospection trouve celles qui ressemblent à votre client idéal et suit chaque approche."},
+   {"cle": "qualifier", "titre": "Qualifier", "texte": "L'Agent IA répond à la première question, pose les vôtres (besoin, budget, échéance) et complète la fiche. Quand le lead est prêt, il vous passe la main."},
+   {"cle": "ecrire", "titre": "Écrire", "texte": "Rédigez plusieurs versions du même message. Vivoo les répartit dans votre audience et mesure les réponses de chaque version : vous gardez celle qui fonctionne le mieux.", "versions": ["Bonjour Julie, merci pour votre visite ! Voulez-vous que je vous garde une table vendredi soir ?", "Julie, merci d'être venue. Vendredi, notre chef prépare un menu dégustation : je vous réserve une place ?", "Bonjour Julie ! Un petit mot pour vous remercier. Vendredi soir, il nous reste quelques tables : voulez-vous la vôtre ?"], "retenue": 1, "retenue_libelle": "Exemple de version retenue"},
+   {"cle": "relancer", "titre": "Relancer", "texte": "Une séquence de relances part à votre rythme et s'arrête dès que la personne répond. Personne ne reçoit un message de trop.", "sequence": [["Jour 1", "Premier message"], ["Jour 3", "Relance douce"], ["Réponse reçue", "La séquence s'arrête"]]}
+  ],
+  "canaux_titre": "Chaque canal a ses règles. Vivoo les respecte.",
+  "canaux_texte": "Le premier message WhatsApp passe toujours par un modèle approuvé par Meta. Ensuite, la conversation suit son cours.",
+  "canaux": [
+   ["Courriel", "Premier contact, contenus détaillés, prospection auprès des entreprises", "Consentement enregistré et lien de désabonnement dans chaque message"],
+   ["SMS", "Rappels et messages courts qui doivent être lus", "Consentement enregistré, désinscription possible à tout moment"],
+   ["WhatsApp, premier contact", "Confirmer une inscription, reprendre contact, inviter", "Modèle de message approuvé par Meta"],
+   ["WhatsApp, Instagram, Messenger, en conversation", "Répondre, qualifier, proposer un rendez-vous", "Réponses libres dans les 24 h qui suivent le dernier message de la personne"]
+  ],
+  "exemples_titre": "À quoi ça ressemble dans votre métier.",
+  "cta_titre": "Vos leads sont déjà là. Captons-les.",
+  "cta_texte": "Créez votre compte ou parlez à un spécialiste pour voir d'où viennent vos leads et comment Vivoo les fait avancer."
+ }
+}

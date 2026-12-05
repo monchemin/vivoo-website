@@ -1,0 +1,75 @@
+{
+ "_doc": "Page métier /solutions/courtiers-hypothecaires/. statut : a-valider tant que les textes n'ont pas été relus.",
+ "statut": "a-valider",
+ "slug": "courtiers-hypothecaires",
+ "ordre": 40,
+ "libelle": "Courtiers hypothécaires",
+ "sous_libelle": "courtiers hypothécaires, courtiers en crédit immobilier",
+ "synonymes": ["courtier hypothécaire", "courtier en crédit immobilier", "courtier en prêt immobilier", "intermédiaire en crédit"],
+ "moment": "La fin de terme se renouvelle avec vous, pas avec la banque.",
+ "drapeaux": {"fiche_contact": false, "moments_declencheurs": false},
+ "meta": {
+  "title": "Courtiers hypothécaires : chaque fin de terme se renouvelle avec vous. Vivoo",
+  "description": "Pour courtiers hypothécaires et courtiers en crédit immobilier : Vivoo transforme les références des courtiers immobiliers en rendez-vous et lance une séquence avant chaque fin de terme."
+ },
+ "accroche": {
+  "titre": "Chaque fin de terme se renouvelle avec vous.",
+  "texte": "Vivoo transforme les références des courtiers immobiliers et vos anciens clients en rendez-vous, puis lance une séquence avant chaque fin de terme, pour que la banque ne renouvelle pas à votre place."
+ },
+ "leads": {
+  "titre": "Vos leads, simplement.",
+  "texte": "Vos leads viennent des courtiers immobiliers qui vous réfèrent, de votre page de rendez-vous et de vos anciens clients. Vivoo les réunit dans une seule audience, avec leur source.",
+  "sources": ["Références des courtiers immobiliers", "Page de rendez-vous", "Anciens clients", "Messages WhatsApp, Instagram, Messenger"],
+  "flux": {
+   "source": {"type": "reference", "etiquette": "Référence", "titre": "Référé par un courtier immobilier partenaire", "detail": "Formulaire de référence · mardi, 10 h 05", "personne": "Sophie Bouchard"},
+   "fiche": {"titre": "Fiche qualifiée", "champs": [["Projet", "Premier achat"], ["Mise de fonds", "Indiquée"], ["Échéance", "Offre d'achat ce mois-ci"], ["Référé par", "Courtier partenaire"]]},
+   "message": {"canal": "WhatsApp", "texte": "Bonjour Sophie, votre courtier m'a parlé de votre projet. Je vous propose un appel de 20 minutes pour votre préautorisation : quel moment vous convient ?"}
+  },
+  "etapes": [
+   ["Capter", "Les courtiers immobiliers vous réfèrent leurs acheteurs par une page simple. Votre page de rendez-vous reçoit les autres demandes."],
+   ["Qualifier", "L'Agent IA confirme la demande, note le projet et l'échéance, et propose un créneau dans votre calendrier."],
+   ["Relancer", "Avant chaque fin de terme, une séquence part et s'arrête dès que le client répond."]
+  ]
+ },
+ "semaine": [
+  {"aujourdhui": "Une référence reçue par texto pendant un rendez-vous, rappelée le lendemain.", "avec_vivoo": "La référence arrive sur une fiche et reçoit une réponse dans la minute."},
+  {"aujourdhui": "Une fin de terme repérée trop tard : la banque a déjà renouvelé.", "avec_vivoo": "Une séquence démarre plusieurs mois avant la fin de terme et propose un rendez-vous."},
+  {"aujourdhui": "Des courtiers partenaires qui ne savent pas où en sont les dossiers qu'ils vous confient.", "avec_vivoo": "Chaque référence garde sa source, pour remercier et tenir informé le bon partenaire."}
+ ],
+ "parcours": {
+  "attirer": "Une page de référence pour vos courtiers immobiliers partenaires.",
+  "converser": "WhatsApp, SMS et courriel pour répondre vite, même en rendez-vous.",
+  "convertir": "Le client réserve son appel de préautorisation dans votre calendrier.",
+  "vendre": "Chaque dossier reste rattaché à la fiche du client.",
+  "fideliser": "Une séquence avant chaque fin de terme et un mot à l'anniversaire de l'achat.",
+  "automatiser": "Les relances partent seules et s'arrêtent à la réponse."
+ },
+ "fiche_contact": {"titre": "La fiche de votre métier", "texte": "Les informations qui comptent pour un courtier hypothécaire, sur chaque fiche.", "champs": ["Type de projet", "Date de fin de terme", "Prêteur actuel", "Référé par", "Date d'achat"]},
+ "moments": {"titre": "Les moments qui déclenchent vos messages", "items": [["Avant la fin de terme", "Une séquence qui démarre plusieurs mois avant l'échéance."], ["Anniversaire d'achat", "Un mot chaque année, à la date de la transaction."], ["Nouvelle référence", "Une réponse immédiate et un créneau proposé."]]},
+ "message_type": {
+  "titre": "Un même message, trois versions.",
+  "texte": "Avant une fin de terme, trois façons de reprendre contact. Vivoo répartit les versions dans votre audience et mesure les réponses de chacune.",
+  "canal": "WhatsApp",
+  "versions": [
+   "Bonjour Sophie, votre terme arrive à échéance dans quelques mois. Voulez-vous qu'on compare les options avant que votre banque vous propose son renouvellement ?",
+   "Sophie, avant de signer le renouvellement de votre banque, laissez-moi regarder ce que le marché offre. Un appel de 20 minutes suffit.",
+   "Bonjour Sophie ! Petit rappel : votre fin de terme approche. Je vous réserve un moment pour en parler ?"
+  ]
+ },
+ "agent_ia": {
+  "repond": "Aux questions sur les étapes, les documents à préparer et vos disponibilités, à toute heure.",
+  "qualifie": "Type de projet, échéance et source de la référence, notés sur la fiche.",
+  "passe_la_main": "Toute question sur un taux, un produit ou un dossier vous revient."
+ },
+ "il_vous_faut": {
+  "modules": ["capture", "rendez-vous", "agent-ia", "campagnes", "automatisation", "audience-unifiee"],
+  "canaux": ["WhatsApp", "SMS", "Courriel"]
+ },
+ "terrain": {"cas": null, "scenarios": ["agenda", "inactif"]},
+ "questions": [
+  ["L'Agent IA peut-il donner un taux ?", "Non. Il répond aux questions pratiques et vous passe la main pour tout ce qui touche un taux, un produit ou un dossier."],
+  ["Comment le consentement est-il recueilli ?", "Les pages de référence et de rendez-vous demandent le consentement et Vivoo l'enregistre avec la date. Chaque message de campagne contient un moyen de se désabonner."],
+  ["Mes courtiers immobiliers partenaires ont-ils besoin d'un compte ?", "Non. Ils utilisent une page de référence, sans compte. Chaque référence garde sa source."]
+ ],
+ "cta": {"titre": "Votre prochaine fin de terme se prépare maintenant.", "texte": "Créez votre compte ou parlez à un spécialiste pour préparer votre page de référence et votre séquence de fin de terme."}
+}

@@ -1,0 +1,76 @@
+{
+ "_doc": "Page métier /solutions/courtiers-immobiliers/. Ajouter un métier = copier ce fichier. statut : a-valider tant que les textes n'ont pas été relus.",
+ "statut": "a-valider",
+ "slug": "courtiers-immobiliers",
+ "ordre": 30,
+ "libelle": "Courtiers immobiliers",
+ "sous_libelle": "courtiers et agents immobiliers, mandataires",
+ "synonymes": ["courtier immobilier", "agent immobilier", "mandataire immobilier", "conseiller immobilier", "équipe de courtage"],
+ "moment": "L'ancien client qui vend repense à vous avant d'appeler un autre courtier.",
+ "drapeaux": {"fiche_contact": false, "moments_declencheurs": false},
+ "meta": {
+  "title": "Courtiers immobiliers : vos visites deviennent des acheteurs qualifiés. Vivoo",
+  "description": "Pour courtiers immobiliers, agents immobiliers et mandataires : Vivoo capte les visiteurs de vos visites libres et de vos publicités, les qualifie sur WhatsApp et garde vos anciens clients près de vous."
+ },
+ "accroche": {
+  "titre": "Chaque visite devient un acheteur qualifié.",
+  "texte": "Vivoo capte les visiteurs de vos visites libres et de vos publicités, l'Agent IA les qualifie sur WhatsApp, et vos anciens clients repensent à vous le jour où ils vendent."
+ },
+ "leads": {
+  "titre": "Vos leads, simplement.",
+  "texte": "Vos leads viennent des visites libres, de vos publicités et de vos anciens clients. Vivoo les réunit dans une seule audience, avec leur source.",
+  "sources": ["Visites libres avec code QR", "Publicités Facebook et Instagram", "Messages WhatsApp, Instagram, Messenger", "Anciens clients et références"],
+  "flux": {
+   "source": {"type": "visite", "etiquette": "Visite libre", "titre": "Code QR scanné à l'entrée", "detail": "Dimanche, 14 h 20 · 45, rue des Érables", "personne": "Julie Tremblay"},
+   "fiche": {"titre": "Fiche qualifiée", "champs": [["Rôle", "Acheteuse"], ["Budget", "Fourchette indiquée"], ["Horizon", "D'ici 6 mois"], ["Financement", "Préautorisée"]]},
+   "message": {"canal": "WhatsApp", "texte": "Bonjour Julie, merci d'être passée dimanche ! Je vous envoie les propriétés semblables dès leur mise en marché ?"}
+  },
+  "etapes": [
+   ["Capter", "Le visiteur scanne le code QR à l'entrée et laisse ses coordonnées en dix secondes. Vos publicités alimentent la même audience."],
+   ["Qualifier", "L'Agent IA lui écrit sur WhatsApp et pose vos questions : acheteur ou vendeur, budget, horizon, financement."],
+   ["Relancer", "Vous recevez les leads prêts. Les autres reçoivent des nouvelles jusqu'à ce qu'ils répondent."]
+  ]
+ },
+ "semaine": [
+  {"aujourdhui": "Une feuille de présence remplie à la main à chaque visite libre, à recopier le soir.", "avec_vivoo": "Les visiteurs s'inscrivent par code QR. Leur fiche est dans Vivoo avant la fin de la visite."},
+  {"aujourdhui": "Des messages de publicité qui attendent une réponse pendant que vous êtes en rendez-vous.", "avec_vivoo": "L'Agent IA répond sur WhatsApp, qualifie, et vous passe la main quand le lead est prêt."},
+  {"aujourdhui": "Un ancien client qui vend sa maison avec un autre courtier, faute de nouvelles.", "avec_vivoo": "L'anniversaire d'achat et la réévaluation après 5 ans partent seuls, chaque année."}
+ ],
+ "parcours": {
+  "attirer": "Un code QR sur l'affiche de chaque visite libre et des pages pour vos publicités.",
+  "converser": "WhatsApp, Instagram et Messenger réunis dans une seule boîte de réception.",
+  "convertir": "Le lead qualifié réserve une visite ou une évaluation dans votre calendrier.",
+  "vendre": "Chaque transaction est rattachée à la fiche de l'acheteur ou du vendeur.",
+  "fideliser": "Anniversaire d'achat, nouvelles du marché, demande de référence.",
+  "automatiser": "Les relances partent seules et s'arrêtent à la réponse."
+ },
+ "fiche_contact": {"titre": "La fiche de votre métier", "texte": "Les informations qui comptent pour un courtier, sur chaque fiche.", "champs": ["Acheteur ou vendeur", "Budget", "Secteurs recherchés", "Horizon", "Financement", "Date d'achat", "Propriété achetée"]},
+ "moments": {"titre": "Les moments qui déclenchent vos messages", "items": [["Anniversaire d'achat", "Un mot chaque année, à la date de la transaction."], ["Réévaluation après 5 ans", "Une proposition d'évaluation gratuite de la propriété."], ["Nouvelle inscription semblable", "Les acheteurs dont le budget et le secteur correspondent sont avertis."]]},
+ "message_type": {
+  "titre": "Un même message, trois versions.",
+  "texte": "Après une visite libre, trois façons de reprendre contact. Vivoo répartit les versions dans votre audience et mesure les réponses de chacune.",
+  "canal": "WhatsApp",
+  "versions": [
+   "Bonjour Julie, merci d'être passée dimanche au 45, rue des Érables. Voulez-vous recevoir les propriétés semblables dès leur mise en marché ?",
+   "Julie, merci encore pour votre visite de dimanche. La maison vous a plu ? Je peux vous montrer deux propriétés semblables cette semaine.",
+   "Bonjour Julie ! Petite question après la visite de dimanche : qu'est-ce qui manquait pour que ce soit la bonne ?"
+  ]
+ },
+ "agent_ia": {
+  "repond": "Aux questions sur la propriété, les visites et la disponibilité, à toute heure, sur WhatsApp, Instagram et Messenger.",
+  "qualifie": "Acheteur ou vendeur, budget, horizon, financement : les réponses vont sur la fiche.",
+  "passe_la_main": "Dès que le lead est prêt ou qu'une question demande votre expertise, la conversation vous revient."
+ },
+ "il_vous_faut": {
+  "modules": ["capture", "agent-ia", "rendez-vous", "campagnes", "automatisation", "audience-unifiee"],
+  "canaux": ["WhatsApp", "Instagram", "Messenger", "Courriel", "SMS"]
+ },
+ "terrain": {"cas": null, "scenarios": ["publicite", "inactif"]},
+ "questions": [
+  ["Les visiteurs donnent-ils leur accord pour recevoir des messages ?", "Oui. Le formulaire du code QR demande le consentement et Vivoo l'enregistre avec la date. Chaque message de campagne contient un moyen de se désabonner."],
+  ["L'Agent IA peut-il donner une opinion sur un prix ou une propriété ?", "Non. Il répond aux questions factuelles que vous lui avez décrites et vous passe la main pour tout conseil. Les règles de votre organisme de réglementation restent les vôtres."],
+  ["Puis-je l'utiliser avec mon équipe ?", "Oui. Chaque courtier voit son portefeuille, et les leads peuvent être attribués à un membre de l'équipe."],
+  ["Mes anciens clients vont-ils recevoir trop de messages ?", "Non. Vous choisissez les moments, et les relances s'arrêtent dès qu'une personne répond."]
+ ],
+ "cta": {"titre": "Votre prochaine visite libre peut déjà remplir votre audience.", "texte": "Créez votre compte ou parlez à un spécialiste pour préparer votre premier code QR de visite."}
+}

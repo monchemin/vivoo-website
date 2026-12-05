@@ -25,4 +25,6 @@ def redirect(rel, target, title):
 if __name__ == "__main__":
     redirect("produit/index.html", "/solution/", "Le système Vivoo")
     redirect("produit/scenarios/index.html", "/scenarios/", "Scénarios")
+    # La 301 est dans .htaccess ; cette page sert de filet si la règle ne s'applique pas.
+    redirect("solutions/services/index.html", "/solutions/", "Solutions par métier")
     print("ok")

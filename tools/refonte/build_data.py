@@ -170,21 +170,6 @@ SECTORS = [
         case=("Twish Cart", "Épicerie en gros, Ottawa", "La page de capture recrute de nouveaux comptes, le module de rendez-vous organise les suivis et livraisons, la fidélisation récompense les achats récurrents et les campagnes font connaître chaque nouvel arrivage."),
     ),
     dict(
-        slug="services", name="Services", offer="",
-        who="Entrepreneurs en services, consultants, agences, métiers et services à domicile.",
-        title="De la demande au client fidèle.",
-        short="Acquisition → qualification → RDV → vente",
-        flow=["Prospection", "Qualification", "Rendez-vous", "Vente", "Relance"],
-        pains=[
-            ("Des demandes qualifiées avant l'appel", "Quelques questions automatiques suffisent pour savoir qui vous écrit et ce dont il a besoin."),
-            ("Des rendez-vous sans friction", "Le prospect qualifié réserve directement un créneau dans votre agenda."),
-            ("Des soumissions qui ne dorment plus", "Une séquence de relance part d'elle-même tant que la soumission n'a pas de réponse."),
-        ],
-        pillars=["acquisition", "conversation", "conversion", "automatisation"],
-        offer_text="",
-        case=None,
-    ),
-    dict(
         slug="evenements", name="Événements", offer="",
         who="Organisateurs, salles, festivals, formations et conférences.",
         title="Avant, pendant et après l'événement.",

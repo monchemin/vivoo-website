@@ -847,9 +847,11 @@ if __name__ == "__main__":
     build_solution_hub()
     for i, p in enumerate(PILLARS):
         build_pillar(i, p)
-    build_solutions_hub()
+    # Hub /solutions/ et pages métier sur le gabarit : build_solutions.py.
+    from solutions_data import METIERS
     for s in SECTORS:
-        build_sector(s)
+        if s["slug"] not in METIERS:
+            build_sector(s)
     build_scenarios()
     build_how()
     build_pricing()

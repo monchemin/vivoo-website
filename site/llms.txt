@@ -39,13 +39,16 @@ Les IA travaillent dans Vivoo par une seule base d'actions, avec les mêmes règ
 - Séquence : plusieurs actions s'enchaînent dans le temps (jour 0 message, jour 3 relance, jour 7 offre).
 - Scénario : un parcours commercial complet (publicité → capture → conversation → rendez-vous → vente → fidélisation).
 
-## Solutions par activité
+## Solutions par métier
 
-- Thérapeutes, offre préconfigurée Alma. /solutions/therapeutes/
-- Restaurants et commerces alimentaires, offre préconfigurée Zagor. /solutions/restaurants/
-- Commerce. /solutions/commerce/
-- Services. /solutions/services/
-- Événements. /solutions/evenements/
+- Restaurants et cafés (restaurants, cafés, traiteurs, boulangeries, épiceries fines). /solutions/restaurants/
+- Thérapeutes (psychothérapeutes, massothérapeutes, ostéopathes, naturopathes). /solutions/therapeutes/
+- Courtiers immobiliers (courtiers et agents immobiliers, mandataires). /solutions/courtiers-immobiliers/
+- Courtiers hypothécaires (courtiers hypothécaires, courtiers en crédit immobilier). /solutions/courtiers-hypothecaires/
+- Conseillers financiers (conseillers en sécurité financière, en assurance, en gestion de patrimoine, intermédiaires en assurances). /solutions/conseillers-financiers/
+- Commerces de détail (boutiques, opticiens, animaleries, magasins spécialisés). /solutions/commerce/
+- Événements (organisateurs de salons, galas, conférences, festivals). /solutions/evenements/
+- Générer des leads : capter, qualifier, écrire, relancer. /solutions/generer-des-leads/
 
 ## Scénarios
 
@@ -76,7 +79,7 @@ Détails : /cas-clients/
 
 - Accueil : /
 - Solution (le système) : /solution/
-- Solutions par activité : /solutions/
+- Solutions par métier : /solutions/
 - Scénarios : /scenarios/
 - Comment ça marche : /comment-ca-marche/
 - Intégrations : /integrations/
